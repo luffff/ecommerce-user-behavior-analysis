@@ -1,0 +1,10 @@
+Causal Inference Report
+========================================
+ATE (PSM): -1.204%
+ATE (Reg): -0.755%
+Naive:     -0.330%
+t-test: t=-12.5256, p=0.000000
+Matched: 60364
+
+Conclusion: Mobile device has a causal negative effect.
+After PSM, mobile users show 1.20% lower conversion (p<0.05).

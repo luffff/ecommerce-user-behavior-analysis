@@ -1,0 +1,67 @@
+﻿======================================================================
+PROJECT SUMMARY: E-Commerce User Behavior Funnel Analysis
+======================================================================
+
+1. OBJECTIVE
+   Diagnose user conversion bottlenecks in an e-commerce platform
+   (100,000 sessions, 5-stage funnel: Home -> Listing -> Product -> Payment -> Confirmation)
+   and propose data-driven optimization strategies.
+
+2. TOOLS USED
+   - Python:      pandas, numpy, matplotlib, seaborn, sklearn, scipy, statsmodels
+   - MySQL:       CTEs, window functions (RANK/LAG/NTILE), ROLLUP, CASE WHEN pivot
+   - Power BI:    Interactive dashboard with cross-filtering, DAX measures
+
+3. KEY FINDINGS
+
+   A. Funnel Bottleneck (Descriptive)
+      - Overall conversion rate: 2.40%
+      - Biggest drop: Product -> Payment, 86.2% (16,660 users lost)
+      - Smallest drop: Payment -> Confirmation, 10.0%
+
+   B. Causal Inference (Mobile Device Effect)
+      - Method: Propensity Score Matching (PSM) + Regression Adjustment
+      - ATE (PSM):  -1.20%  (p < 0.001)  -- Mobile causally reduces conversion
+      - ATE (Reg):  -0.755%
+      - Naive diff: -0.33%
+      - Interpretation: The naive comparison underestimated the true mobile penalty.
+        After controlling for confounders (age, market, source, etc.), the causal
+        effect of mobile on conversion is -1.20 percentage points.
+
+   C. A/B Test Design (Payment Page Optimization)
+      - Current payment conversion: 13.8%
+      - Target: 30% relative improvement
+      - Minimum sample size: 1,219 per group (power=0.80, alpha=0.05)
+      - Simulated result: p = 0.094 (not significant at 95% CI)
+      - Business implication: The proposed UI change did not show statistically
+        significant improvement; either need larger sample or more impactful change.
+
+   D. Channel Performance
+      - Direct (highest conversion, ~3.2%)  >  Ads (~2.5%)  >  SEO (~1.5%)
+      - New user ratio highest in Ads (~40%) and SEO (~38%)
+      - Unknown source accounts for 1.2% of traffic
+
+   E. User Segmentation
+      - Returning users convert at ~3.6% vs New users at ~1.7%
+      - Users browsing 8+ pages with conversion = "High Value" segment
+      - Desktop users convert higher than mobile users across all channels
+
+4. BUSINESS RECOMMENDATIONS
+      Priority | Action                          | Expected Impact
+      ---------+---------------------------------+-------------------------------
+      High     | Simplify mobile payment flow     | Recover 5-10% of drop-off
+      Medium   | New user onboarding + discounts  | 30-50% lift in new-user CR
+      Medium   | SEO keyword & landing page fix   | 1-2x SEO conversion improvement
+      Low      | Fix unknown source tracking      | Better attribution accuracy
+
+5. SKILLS DEMONSTRATED
+      Domain               | Technique
+      ---------------------+--------------------------------------------
+      Python Data Wrangling| pandas cleaning, feature engineering
+      Python Statistics    | PSM causal inference, Z-test, power analysis
+      Python Visualization | matplotlib + seaborn (12+ publication figs)
+      MySQL                | CTE, RANK, LAG, NTILE, ROLLUP, CASE pivot
+      Power BI             | Interactive funnel, DAX measures, slicing
+      Business Analysis    | Full funnel diagnostics -> experiment -> impact
+
+======================================================================

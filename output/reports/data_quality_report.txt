@@ -1,0 +1,27 @@
+============================================================
+数据质量报告
+============================================================
+原始数据量: 100000 行, 13 列
+缺失值统计:
+new_user               0
+age                    0
+sex                    0
+market                 0
+device                 0
+operative_system       0
+source                 0
+total_pages_visited    0
+home_page              0
+listing_page           0
+product_page           0
+payment_page           0
+confirmation_page      0
+
+sex=0 重编码为 Unknown: 773 条
+device=0 重编码为 unknown: 133 条
+operative_system=0 重编码为 unknown: 217 条
+source=0 重编码为 unknown: 123 条
+age>100 异常值: 2 条，用中位数 30 填充
+
+清洗后维度: 100000 行 x 16 列
+新增字段: funnel_stage, is_converted, age_group

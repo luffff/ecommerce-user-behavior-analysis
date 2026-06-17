@@ -1,0 +1,37 @@
+﻿#
+# 数据分析项目 .gitignore
+#
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+venv/
+*.log
+
+# ---- Generated artifacts (recreatable from raw data + scripts) ----
+data/cleaned/
+output/figures/
+output/logs/
+
+# Keep raw data and reports
+!data/raw/
+!output/reports/
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Jupyter (if you add notebooks later) ----
+.ipynb_checkpoints/
+*.ipynb
